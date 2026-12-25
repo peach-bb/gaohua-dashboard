@@ -2,68 +2,154 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>高化经营看板</title>
 <style>
-:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2329;--mut:#8a9099;--bd:#e6e8eb;--blue:#2f6fed;--red:#e23b3b;--grn:#1f9d55;--amb:#e0852b;}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;}
-body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55;}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5;flex-wrap:wrap;gap:10px;}
-.title{font-size:19px;font-weight:700;}
-.title small{color:var(--mut);font-weight:400;font-size:12px;margin-left:8px;}
-.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-.controls label{color:var(--mut);font-size:13px;}
-select,button{font:inherit;padding:7px 12px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;}
-button.primary{background:var(--blue);color:#fff;border-color:var(--blue);}
-button.primary:hover{background:#265fd0;}
-.wrap{max-width:1100px;margin:0 auto;padding:18px 22px 60px;}
-.kpis{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
-.kpi{flex:1;min-width:220px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
-.kpi .t{font-size:12.5px;color:var(--mut);}
-.kpi .big{font-size:25px;font-weight:700;margin-top:4px;}
-.kpi .sm{font-size:12.5px;color:var(--mut);margin-top:5px;}
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1b2431; --ink2:#404b5c; --mut:#8a94a4;
+  --bd:#e7ecf2; --bd2:#eff2f7; --accent:#243f6b; --accent2:#3b5f96; --accent-soft:#edf2f9;
+  --red:#d04949; --red-soft:#fbecec; --grn:#1a9c68; --grn-soft:#e8f6f0; --amb:#c58a37; --amb-soft:#fbf3e6;
+  --shadow:0 1px 3px rgba(24,38,64,.04),0 1px 2px rgba(24,38,64,.02);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;}
+body{background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5;flex-wrap:wrap;gap:10px;}
+.title{font-size:18px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;flex-wrap:wrap;}
+.title::before{content:'';width:4px;height:19px;border-radius:2px;background:var(--accent);margin-right:11px;flex:none;}
+.title small{color:var(--mut);font-weight:400;font-size:11.5px;margin-left:10px;letter-spacing:.01em;}
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.controls label{color:var(--mut);font-size:12px;}
+select,button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--bd);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,color .15s;}
+select:hover,button:hover{border-color:#c8d3e2;}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:500;}
+button.primary:hover{background:#1b3155;border-color:#1b3155;}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 28px 70px;}
 .up{color:var(--red);font-weight:600;} .down{color:var(--grn);font-weight:600;} .neu{color:var(--mut);}
-.tabs{display:flex;gap:6px;margin:6px 0 16px;border-bottom:1px solid var(--bd);flex-wrap:wrap;}
-.tabs button{background:none;border:none;border-bottom:2px solid transparent;padding:10px 16px;color:var(--mut);font-size:14px;cursor:pointer;}
-.tabs button.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:600;}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
-.card h3{font-size:15px;margin-bottom:12px;}
-.toggle{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;}
-.toggle button{border:none;border-radius:0;background:#fff;padding:6px 14px;color:var(--ink);}
-.toggle button.on{background:var(--blue);color:#fff;}
-table{width:100%;border-collapse:collapse;font-size:13px;}
-th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--bd);}
-th{color:var(--mut);font-weight:600;background:#fafbfc;position:sticky;top:0;}
-td.st,th:first-child{text-align:left;font-weight:600;}
 .good{color:var(--grn);font-weight:600;} .warn{color:var(--amb);font-weight:600;}
-.brow{display:flex;align-items:center;margin:8px 0;gap:10px;}
-.blab{width:72px;font-weight:600;font-size:13px;flex:none;}
-.btrack{position:relative;flex:1;height:20px;background:#eef0f3;border-radius:6px;overflow:hidden;}
-.bfill{height:100%;background:linear-gradient(90deg,#4f86f7,#2f6fed);border-radius:6px;}
-.tmark{position:absolute;top:-2px;width:2px;height:24px;background:#e23b3b;opacity:.65;}
-.bval{width:260px;flex:none;font-size:12px;color:var(--mut);text-align:right;}
-.chart{width:100%;height:auto;}
-.ax{stroke:#cdd2d8;stroke-width:1;} .area{fill:rgba(47,111,237,.10);}
-.line{fill:none;stroke-width:2.5;} .line.act{stroke:#2f6fed;} .line.tgt{stroke:#e0852b;stroke-dasharray:5 4;}
-.dot{fill:#2f6fed;} .xl{font-size:11px;fill:#8a9099;text-anchor:middle;} .yl{font-size:10px;fill:#b3b9c0;}
-.legend{font-size:12px;color:var(--mut);margin-top:6px;}
-.note{font-size:12.5px;color:var(--mut);background:#f0f4ff;border:1px solid #dde7ff;border-radius:8px;padding:10px 12px;margin-top:6px;line-height:1.7;}
-.mini{height:14px;background:linear-gradient(90deg,#4f86f7,#2f6fed);border-radius:4px;}
+.ubadge{display:inline-block;font-size:10.5px;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:2px 8px;margin-left:10px;vertical-align:middle;font-weight:500;letter-spacing:.02em;}
+.chip{font-size:11px;color:var(--mut);background:var(--bd2);border-radius:5px;padding:2px 9px;font-weight:400;}
+
+/* ---- 顶部 KPI 仪表卡 ---- */
+#kpis{margin-bottom:18px;}
+.kpi-grid{display:grid;gap:14px;} .kpi2{grid-template-columns:repeat(2,1fr);} .kpi3{grid-template-columns:repeat(3,1fr);}
+.kpi-dash{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.kpi-dash::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.85;}
+.kpi-dash.kpi-g::before{background:var(--red);opacity:.7;}
+.ring{flex:none;display:block;}
+.kd-info{min-width:0;}
+.kd-t{font-size:11.5px;color:var(--mut);letter-spacing:.03em;font-weight:500;}
+.kd-big{font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:3px 0 5px;}
+.kd-big small{font-size:13px;font-weight:400;color:var(--mut);margin-left:3px;}
+.kd-sub{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+
+/* ---- 涨跌徽章 ---- */
+.delta{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;white-space:nowrap;}
+.delta.up{color:var(--red);background:var(--red-soft);} .delta.down{color:var(--grn);background:var(--grn-soft);} .delta.neu{color:var(--mut);background:var(--bd2);}
+
+/* ---- 标签页 ---- */
+.tabs{display:flex;gap:3px;margin:2px 0 18px;border-bottom:1px solid var(--bd);flex-wrap:wrap;}
+.tabs button{background:none;border:none;border-bottom:2px solid transparent;padding:10px 16px;color:var(--mut);font-size:13.5px;cursor:pointer;margin-bottom:-1px;transition:color .15s,border-color .15s;}
+.tabs button:hover{color:var(--ink2);}
+.tabs button.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600;}
+
+/* ---- 卡片 ---- */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px 24px;margin-bottom:16px;box-shadow:var(--shadow);}
+.card-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+.card h3{font-size:14.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink);}
+.card-hd h3{margin-bottom:0;}
+.toggle{display:inline-flex;border:1px solid var(--bd);border-radius:7px;overflow:hidden;}
+.toggle button{border:none;border-radius:0;background:#fff;padding:6px 13px;color:var(--ink2);}
+.toggle button.on{background:var(--accent);color:#fff;}
+
+/* ---- 年度半圆仪表 ---- */
+.annual-grid{display:flex;gap:34px;align-items:center;flex-wrap:wrap;}
+.annual-gauge{text-align:center;flex:none;}
+.ag-legend{display:flex;gap:16px;justify-content:center;margin-top:2px;font-size:11px;color:var(--mut);}
+.ag-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle;}
+.dot-a{background:var(--accent);} .dot-t{background:var(--amb);}
+.annual-metrics{flex:1;min-width:260px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 22px;}
+.am{display:flex;flex-direction:column;gap:2px;padding-bottom:9px;border-bottom:1px solid var(--bd2);}
+.am span{font-size:11.5px;color:var(--mut);} .am b{font-size:19px;font-weight:600;letter-spacing:-.02em;}
+.am-prog{grid-column:1/-1;margin-top:2px;}
+.am-prog-lb{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:6px;}
+.am-track{position:relative;height:9px;background:var(--bd2);border-radius:5px;}
+.am-track i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#5d7fb2,var(--accent));border-radius:5px;}
+.am-track em{position:absolute;top:-4px;width:2px;height:17px;background:var(--amb);border-radius:1px;}
+
+/* ---- 趋势图 ---- */
+.chart{width:100%;height:auto;display:block;}
+.ax{stroke:#e4e9f0;stroke-width:1;} .grid{stroke:#eef2f7;stroke-width:1;}
+.area{fill:url(#areaGrad);} .line{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+.line.act{stroke:var(--accent);} .line.tgt{stroke:var(--amb);stroke-dasharray:5 4;stroke-width:1.7;}
+.dot{fill:var(--accent);stroke:#fff;stroke-width:1.5;}
+.vlab{font-size:10px;fill:#66748a;font-weight:600;text-anchor:middle;}
+.xl{font-size:11px;fill:#8a94a4;text-anchor:middle;} .yl{font-size:10px;fill:#aab4c2;}
+.legend{font-size:11.5px;color:var(--mut);margin-top:10px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;}
+.legend b{font-weight:400;}
+
+/* ---- 门店/集团卡片网格 ---- */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+.scard{background:#fbfcfe;border:1px solid var(--bd);border-radius:10px;padding:14px 16px;transition:border-color .15s,box-shadow .15s;}
+.scard:hover{border-color:#c9d6e8;box-shadow:0 3px 10px rgba(24,38,64,.06);}
+.sc-hd{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;}
+.sc-name{font-size:13.5px;font-weight:600;color:var(--ink);}
+.sc-body{display:flex;align-items:center;gap:12px;}
+.sc-big{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.2;} .sc-big small{font-size:11px;color:var(--mut);font-weight:400;}
+.sc-sub{font-size:11.5px;color:var(--mut);margin-top:3px;}
+.sc-ft{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--bd2);font-size:10.5px;color:var(--mut);}
+.sc-mini{flex:1;height:5px;background:var(--bd2);border-radius:3px;overflow:hidden;}
+.sc-mini i{display:block;height:100%;background:var(--accent2);border-radius:3px;}
+
+/* ---- 占比饼图 ---- */
+.pie-wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+.plegs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px 18px;flex:1;min-width:200px;}
+.pleg{display:flex;align-items:center;gap:8px;font-size:12px;}
+.pleg i{width:9px;height:9px;border-radius:3px;flex:none;}
+.pleg span{flex:1;color:var(--ink2);} .pleg b{font-weight:600;color:var(--ink);}
+
+/* ---- 条形对比 ---- */
+.brow{display:flex;align-items:center;margin:10px 0;gap:12px;}
+.blab{width:92px;font-weight:500;font-size:12.5px;flex:none;color:var(--ink2);}
+.btrack{position:relative;flex:1;height:11px;background:var(--bd2);border-radius:6px;overflow:visible;}
+.bfill{height:100%;border-radius:6px;background:linear-gradient(90deg,#5d7fb2,var(--accent));transition:width .3s;}
+.tmark{position:absolute;top:-4px;width:2px;height:19px;background:var(--amb);border-radius:1px;opacity:.9;}
+.bval{width:230px;flex:none;font-size:11.5px;color:var(--mut);text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:7px;}
+
+/* ---- 同店对比 ---- */
+.lfl-grid{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.lfl-item{display:flex;align-items:center;gap:14px;flex:1;min-width:230px;background:#fbfcfe;border:1px solid var(--bd);border-radius:10px;padding:12px 16px;}
+.lfl-vs{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.08em;}
+.lfl-t{font-size:11.5px;color:var(--mut);} .lfl-b{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:2px 0 4px;}
+.lfl-s{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:6px;}
+
+/* ---- 表格 ---- */
+.note{font-size:12px;color:var(--ink2);background:#f7f9fc;border:1px solid var(--bd);border-radius:8px;padding:11px 14px;margin-top:12px;line-height:1.75;}
 .tblwrap{overflow-x:auto;margin:0 -4px;padding:0 4px;}
-.tblwrap table{min-width:560px;}
-tr.tot td{font-weight:700;background:#fafbfc;}
-.selbar{display:none;flex-wrap:wrap;align-items:center;gap:7px;width:100%;margin-top:2px;padding-top:10px;border-top:1px dashed var(--bd);}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.tblwrap table{min-width:600px;}
+th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--bd2);}
+th{color:var(--mut);font-weight:500;font-size:11.5px;letter-spacing:.03em;background:#fbfcfd;border-bottom:1px solid var(--bd);position:sticky;top:0;}
+tbody tr:hover{background:#fafbfd;}
+td.st,th:first-child{text-align:left;font-weight:600;color:var(--ink);}
+tr.tot td{font-weight:700;background:#f7f9fc;}
+.mini{height:7px;background:linear-gradient(90deg,#5d7fb2,var(--accent));border-radius:4px;display:inline-block;vertical-align:middle;}
+.rk{display:inline-block;min-width:22px;text-align:center;font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;}
+.rk.top{background:var(--accent-soft);color:var(--accent);} .rk.up{background:var(--red-soft);color:var(--red);} .rk.down{background:var(--grn-soft);color:var(--grn);}
+
+/* ---- 自选月 ---- */
+.selbar{display:none;flex-wrap:wrap;align-items:center;gap:7px;width:100%;margin-top:6px;padding-top:11px;border-top:1px dashed var(--bd);}
 .selbar.show{display:flex;}
-.selbar .sblab{color:var(--mut);font-size:13px;}
-.mchip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:8px;padding:5px 10px;font-size:13px;color:var(--ink);background:#fff;cursor:pointer;user-select:none;}
-.mchip input{accent-color:var(--blue);cursor:pointer;margin:0;}
-.mchip.on{background:#eaf1ff;border-color:#c7dbff;color:var(--blue);font-weight:600;}
-.qbtn{background:#fff;border:1px solid var(--bd);padding:5px 10px;font-size:12.5px;color:var(--mut);border-radius:8px;}
-.qbtn:hover{color:var(--blue);border-color:#c7dbff;}
-.qbtn.on{color:var(--blue);border-color:#c7dbff;font-weight:600;}
-.selinfo{font-size:12.5px;color:var(--blue);font-weight:600;margin-left:auto;}
+.selbar .sblab{color:var(--mut);font-size:12px;}
+.mchip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:7px;padding:5px 10px;font-size:12.5px;color:var(--ink2);background:#fff;cursor:pointer;user-select:none;}
+.mchip input{accent-color:var(--accent);cursor:pointer;margin:0;}
+.mchip.on{background:var(--accent-soft);border-color:#c7d5ea;color:var(--accent);font-weight:600;}
+.qbtn{background:#fff;border:1px solid var(--bd);padding:5px 10px;font-size:12px;color:var(--mut);border-radius:7px;}
+.qbtn:hover{color:var(--accent);border-color:#c7d5ea;}
+.qbtn.on{color:var(--accent);border-color:#c7d5ea;font-weight:600;}
+.selinfo{font-size:12px;color:var(--accent);font-weight:600;margin-left:auto;}
 .sdiv{width:1px;height:18px;background:var(--bd);margin:0 2px;}
-#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#1f2329;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:12.5px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;}
 #toast.show{opacity:.95;}
 .empty{padding:40px;text-align:center;color:var(--mut);}
-.ubadge{display:inline-block;font-size:11px;color:var(--blue);background:#eaf1ff;border:1px solid #d4e2ff;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:middle;}
+@media(max-width:820px){.kpi2,.kpi3{grid-template-columns:1fr;} .bval{width:150px;} .blab{width:70px;}}
+
 </style></head>
 <body>
 <div class="topbar">
@@ -230,113 +316,185 @@ function renderMonthSel(s){
     sel.appendChild(o);
   }
 }
+// ===== 可视化组件（纯 SVG，无外部依赖）=====
+const C={accent:'#243f6b',accent2:'#3b5f96',red:'#d04949',grn:'#1a9c68',amb:'#c58a37',mut:'#8a94a4',bd:'#e7ecf2',bd2:'#eff2f7',ink:'#1b2431'};
+const PAL=['#243f6b','#3b5f96','#6b8ec4','#c58a37','#1a9c68','#c97b7b','#7e72b8','#4fa3a8','#a68a5b','#8a94a4'];
+const compCol=c=>c>=100?C.grn:(c>=85?C.accent:C.amb);
+function deltaBadge(x){if(x==null)return '<span class="delta neu">—</span>';const up=x>=0;return `<span class="delta ${up?'up':'down'}">${up?'▲':'▼'} ${Math.abs(x).toFixed(1)}%</span>`;}
+// 完整环形仪表
+function ring(comp,opt){
+  opt=opt||{};const S=opt.size||96,r=S/2-9,cx=S/2,cy=S/2,len=2*Math.PI*r;
+  const p=Math.max(0,Math.min(comp,100))/100,col=opt.color||compCol(comp);
+  const dash=`${(len*p).toFixed(1)} ${len.toFixed(1)}`;const fs=opt.fs||(S>=110?21:15);
+  const big=opt.big!=null?opt.big:pct(comp);
+  return `<svg class="ring" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}">
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.bd2}" stroke-width="9"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${dash}" transform="rotate(-90 ${cx} ${cy})"/>
+    <text x="${cx}" y="${cy+(opt.sub?fs*0.05:fs*0.35)}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${C.ink}">${big}</text>
+    ${opt.sub?`<text x="${cx}" y="${cy+fs*0.95}" text-anchor="middle" font-size="9.5" fill="${C.mut}">${opt.sub}</text>`:''}
+  </svg>`;
+}
+// 同比方向环（红涨绿跌，幅度映射为弧长）
+function deltaRing(g){
+  const S=92,r=S/2-9,cx=S/2,cy=S/2,len=2*Math.PI*r;
+  const v=g==null?0:Math.min(Math.abs(g),100),col=g==null?C.mut:(g>=0?C.red:C.grn);
+  const dash=`${(len*v/100).toFixed(1)} ${len.toFixed(1)}`;
+  return `<svg class="ring" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}">
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.bd2}" stroke-width="9"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${dash}" transform="rotate(-90 ${cx} ${cy})"/>
+    <text x="${cx}" y="${cy+1}" text-anchor="middle" font-size="14" font-weight="600" fill="${col}">${gv(g)}</text>
+    <text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="9" fill="${C.mut}">同比</text>
+  </svg>`;
+}
+// 半圆仪表（年度达成，带时间进度参照）
+function gauge(comp,timePct,sub){
+  const W=260,H=142,r=W/2-28,cx=W/2,cy=H-24,len=Math.PI*r;
+  const p=Math.max(0,Math.min(comp,100))/100,col=compCol(comp);
+  const arc=`M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}`;
+  let ticks='';for(let i=0;i<=10;i++){const a=Math.PI-(Math.PI*i/10);const x1=cx+Math.cos(a)*(r+8),y1=cy-Math.sin(a)*(r+8),x2=cx+Math.cos(a)*(r+13),y2=cy-Math.sin(a)*(r+13);ticks+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${C.bd}" stroke-width="1.5"/>`;}
+  const tp=Math.max(0,Math.min(timePct,100));const ta=Math.PI-(Math.PI*tp/100);
+  const tx=cx+Math.cos(ta)*(r),ty=cy-Math.sin(ta)*(r);
+  return `<svg class="gauge" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+    <path d="${arc}" fill="none" stroke="${C.bd2}" stroke-width="13" stroke-linecap="round"/>
+    <path d="${arc}" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${(len*p).toFixed(1)} ${len.toFixed(1)}"/>
+    ${ticks}<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="3.5" fill="${C.amb}"/>
+    <text x="${cx}" y="${cy-14}" text-anchor="middle" font-size="33" font-weight="600" fill="${C.ink}">${pct(comp)}</text>
+    <text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="10.5" fill="${C.mut}">${sub||'年度达成'}</text>
+    <text x="${cx-r-2}" y="${cy+20}" text-anchor="middle" font-size="10" fill="${C.mut}">0%</text>
+    <text x="${cx+r+2}" y="${cy+20}" text-anchor="middle" font-size="10" fill="${C.mut}">100%</text>
+  </svg>`;
+}
+// 占比环形饼图 + 图例
+function pieDonut(items,opt){
+  opt=opt||{};const S=opt.size||164,r=S/2-12,cx=S/2,cy=S/2,len=2*Math.PI*r;
+  const total=items.reduce((s,i)=>s+Math.max(0,i.value),0)||1;let acc=0;
+  const segs=items.map((it,i)=>{const f=Math.max(0,it.value)/total,l=f*len,c=it.color||PAL[i%PAL.length];
+    const s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="19" stroke-dasharray="${l.toFixed(1)} ${(len-l).toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}" transform="rotate(-90 ${cx} ${cy})"/>`;acc+=l;return s;}).join('');
+  const inner=`<text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="10" fill="${C.mut}">${opt.clab||'合计'}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="17" font-weight="600" fill="${C.ink}">${fmt(opt.center!=null?opt.center:total)}</text>`;
+  const legend=items.map((it,i)=>`<div class="pleg"><i style="background:${it.color||PAL[i%PAL.length]}"></i><span>${it.label}</span><b>${(Math.max(0,it.value)/total*100).toFixed(1)}%</b></div>`).join('');
+  return `<div class="pie-wrap"><svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}">${segs}${inner}</svg><div class="plegs">${legend}</div></div>`;
+}
+
 function renderKPI(s){
   if(PERIOD==='sel'){
-    const q=aggOf(s.overall), ms=selMonths();
-    const cum=s.overall.ytd||{actual:0};
-    const share=cum.actual?q.actual/cum.actual*100:0;
-    const avg=ms.length?q.actual/ms.length:0;
-    const diff=q.actual-q.ly;
-    $('#kpis').innerHTML=`
-     <div class="kpi"><div class="t">${selLabel()} · 实销</div><div class="big">${fmt(q.actual)}</div>
-       <div class="sm">万元 ｜ 目标 ${fmt(q.target)} ｜ 完成率 <b class="${q.comp>=100?'good':'warn'}">${pct(q.comp)}</b></div></div>
-     <div class="kpi"><div class="t">所选区间同比</div><div class="big ${gcls(q.growth)}">${gv(q.growth)}</div>
-       <div class="sm">同期 ${fmt(q.ly)} 万元 ｜ 增减 <span class="${gcls(q.growth)}">${q.growth==null?'—':(diff>=0?'+':'')+fmt(diff)}</span></div></div>
-     <div class="kpi"><div class="t">月均实销</div><div class="big">${fmt(avg)}</div>
-       <div class="sm">共 ${ms.length} 个月 ｜ 占 1–${s.as_of_month} 累计 ${pct(share)}</div></div>`;
-    return;
+    const q=aggOf(s.overall),ms=selMonths(),cum=s.overall.ytd||{actual:0};
+    const share=cum.actual?q.actual/cum.actual*100:0,avg=ms.length?q.actual/ms.length:0;
+    $('#kpis').innerHTML=`<div class="kpi-grid kpi3">
+      <div class="kpi-dash">${ring(q.comp,{size:92,sub:'完成率'})}<div class="kd-info"><div class="kd-t">${selLabel()} · 实销</div><div class="kd-big">${fmt(q.actual)}<small>万</small></div><div class="kd-sub">目标 ${fmt(q.target)} ${deltaBadge(q.growth)}</div></div></div>
+      <div class="kpi-dash kpi-g">${deltaRing(q.growth)}<div class="kd-info"><div class="kd-t">所选区间同比</div><div class="kd-big ${gcls(q.growth)}">${gv(q.growth)}</div><div class="kd-sub">同期 ${fmt(q.ly)} 万 ｜ 增减 ${q.growth==null?'—':((q.actual-q.ly>=0?'+':'')+fmt(q.actual-q.ly))}</div></div></div>
+      <div class="kpi-dash">${ring(share,{size:92,sub:'占累计'})}<div class="kd-info"><div class="kd-t">月均实销</div><div class="kd-big">${fmt(avg)}<small>万</small></div><div class="kd-sub">共 ${ms.length} 个月 ｜ 占 1–${s.as_of_month} 累计 ${pct(share)}</div></div></div>
+    </div>`;return;
   }
-  const j=singleOf(s.overall,MM);
-  const y=cumOf(s.overall,MM);
-  $('#kpis').innerHTML=`
-   <div class="kpi"><div class="t">${MONTH_CN[MM-1]} 实销</div><div class="big">${fmt(j.actual)}</div>
-     <div class="sm">万元 ｜ 目标 ${fmt(j.target)} ｜ 完成率 <b class="${j.comp>=100?'good':'warn'}">${pct(j.comp)}</b> ｜ 同比 <span class="${gcls(j.growth)}">${gv(j.growth)}</span></div></div>
-   <div class="kpi"><div class="t">累计（1–${MONTH_CN[MM-1]}）实销</div><div class="big">${fmt(y.actual)}</div>
-     <div class="sm">万元 ｜ 目标 ${fmt(y.target)} ｜ 完成率 <b class="${y.comp>=100?'good':'warn'}">${pct(y.comp)}</b> ｜ 同比 <span class="${gcls(y.growth)}">${gv(y.growth)}</span></div></div>`;
+  const j=singleOf(s.overall,MM),y=cumOf(s.overall,MM);
+  $('#kpis').innerHTML=`<div class="kpi-grid kpi2">
+    <div class="kpi-dash">${ring(j.comp,{size:104,sub:'完成率'})}<div class="kd-info"><div class="kd-t">${MONTH_CN[MM-1]} 实销</div><div class="kd-big">${fmt(j.actual)}<small>万</small></div><div class="kd-sub">目标 ${fmt(j.target)} ${deltaBadge(j.growth)}</div></div></div>
+    <div class="kpi-dash">${ring(y.comp,{size:104,sub:'累计完成率'})}<div class="kd-info"><div class="kd-t">累计（1–${MONTH_CN[MM-1]}）实销</div><div class="kd-big">${fmt(y.actual)}<small>万</small></div><div class="kd-sub">目标 ${fmt(y.target)} ${deltaBadge(y.growth)}</div></div></div>
+  </div>`;
 }
 function hbar(items){
   const mx=Math.max(...items.map(i=>Math.max(i.value,i.target||0)),1);
-  return items.map(i=>{
-    const w=(i.value/mx*100),tw=i.target?(i.target/mx*100):0;
-    const tm=i.target?`<div class="tmark" style="left:${tw}%"></div>`:'';
+  return items.map(i=>{const w=(i.value/mx*100),tw=i.target?(i.target/mx*100):0;
+    const tm=i.target?`<div class="tmark" style="left:${tw}%" title="目标 ${fmt(i.target)}"></div>`:'';
     return `<div class="brow"><div class="blab">${i.label}</div><div class="btrack"><div class="bfill" style="width:${w}%"></div>${tm}</div><div class="bval">${i.sub}</div></div>`;
   }).join('');
 }
 function lineChart(s){
   const m=s.overall.monthly,keys=Object.keys(m).slice(0,s.as_of_idx);
   const acts=keys.map(k=>m[k].actual),tgts=keys.map(k=>m[k].target);
-  const mx=Math.max(...acts,...tgts,1),W=760,H=240,pad=44,n=keys.length;
-  const sx=i=>pad+i*(W-2*pad)/(Math.max(n-1,1));
-  const sy=v=>H-pad-(v/mx)*(H-2*pad);
+  const mx=Math.max(...acts,...tgts,1),W=760,H=238,pad=44,n=keys.length;
+  const sx=i=>pad+i*(W-2*pad)/(Math.max(n-1,1)),sy=v=>H-pad-(v/mx)*(H-2*pad);
   const ap="M"+acts.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' L');
   const tp="M"+tgts.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' L');
   const area=`${sx(0).toFixed(1)},${H-pad} `+acts.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ')+` ${sx(n-1).toFixed(1)},${H-pad}`;
-  const xl=keys.map((k,i)=>`<text x="${sx(i).toFixed(1)}" y="${H-12}" class="xl">${k}</text>`).join('');
+  const gl=[0,mx/4,mx/2,mx*3/4,mx].map(v=>`<line x1="${pad}" y1="${sy(v).toFixed(1)}" x2="${W-pad}" y2="${sy(v).toFixed(1)}" class="grid"/>`).join('');
+  const xl=keys.map((k,i)=>`<text x="${sx(i).toFixed(1)}" y="${H-12}" class="xl">${k}月</text>`).join('');
   const yl=[0,mx/2,mx].map(v=>`<text x="6" y="${(sy(v)+4).toFixed(1)}" class="yl">${Math.round(v).toLocaleString()}</text>`).join('');
-  const dots=acts.map((v,i)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="3" class="dot"/>`).join('');
-  const ring=(i,txt)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(acts[i]).toFixed(1)}" r="5" fill="none" stroke="#e23b3b" stroke-width="2"/>`+(txt?`<text x="${sx(i).toFixed(1)}" y="${(sy(acts[i])-10).toFixed(1)}" class="xl" fill="#e23b3b">${txt}</text>`:'');
+  const dots=acts.map((v,i)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="3.4" class="dot"/>`).join('');
+  const vals=n<=12?acts.map((v,i)=>`<text x="${sx(i).toFixed(1)}" y="${(sy(v)-9).toFixed(1)}" class="vlab">${Math.round(v)}</text>`).join(''):'';
+  const ring=(i,txt)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(acts[i]).toFixed(1)}" r="6" fill="none" stroke="${C.red}" stroke-width="2"/>`+(txt?`<text x="${sx(i).toFixed(1)}" y="${(sy(acts[i])-12).toFixed(1)}" class="vlab" fill="${C.red}">${txt}</text>`:'');
   const hl=(PERIOD==='jul'&&MM-1<n)?ring(MM-1,MONTH_CN[MM-1]):(PERIOD==='sel'?selMonths().filter(m=>m-1<n).map(m=>ring(m-1,'')).join(''):'');
-  return `<svg viewBox="0 0 ${W} ${H}" class="chart"><line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" class="ax"/><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" class="ax"/><polygon points="${area}" class="area"/><path d="${tp}" class="line tgt"/><path d="${ap}" class="line act"/>${yl}${xl}${dots}${hl}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart"><defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b5f96" stop-opacity=".22"/><stop offset="100%" stop-color="#3b5f96" stop-opacity="0"/></linearGradient></defs>
+    ${gl}<line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" class="ax"/><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" class="ax"/>
+    <polygon points="${area}" class="area"/><path d="${tp}" class="line tgt"/><path d="${ap}" class="line act"/>${yl}${xl}${vals}${dots}${hl}</svg>`;
 }
 function annualCard(s){
-  const yt=s.overall.ytd.actual;
-  const comp=ANNUAL_TOTAL?yt/ANNUAL_TOTAL*100:0;
-  const remain=ANNUAL_TOTAL-yt;
-  const left=12-s.as_of_idx;
-  const need=left>0?remain/left:0;
-  return `<div class="card"><h3>2026 年度目标达成（截至 ${s.as_of_month}）</h3>
-    <div class="kpis" style="margin-bottom:10px">
-      <div class="kpi"><div class="t">年度总目标</div><div class="big">${fmt(ANNUAL_TOTAL)}</div><div class="sm">约 3.48 亿 ｜ 万元</div></div>
-      <div class="kpi"><div class="t">1–${s.as_of_month} 已累计</div><div class="big">${fmt(yt)}</div><div class="sm">占年度目标 ${pct(comp)}</div></div>
-      <div class="kpi"><div class="t">年度完成率</div><div class="big ${comp>=50?'good':'warn'}">${pct(comp)}</div><div class="sm">剩余 ${fmt(remain)} 万元</div></div>
-      <div class="kpi"><div class="t">剩余需完成（至 12 月）</div><div class="big">${fmt(remain)}</div><div class="sm">剩 ${left} 个月 ｜ 月均需 ${fmt(need)} 万元</div></div>
+  const yt=s.overall.ytd.actual,comp=ANNUAL_TOTAL?yt/ANNUAL_TOTAL*100:0;
+  const remain=ANNUAL_TOTAL-yt,left=12-s.as_of_idx,need=left>0?remain/left:0,tp=s.as_of_idx/12*100;
+  return `<div class="card"><div class="card-hd"><h3>2026 年度目标达成</h3><span class="chip">截至 ${s.as_of_month} · 单位：万元</span></div>
+    <div class="annual-grid">
+      <div class="annual-gauge">${gauge(comp,tp,'年度总目标达成')}
+        <div class="ag-legend"><span><i class="dot-a"></i>完成 ${pct(comp)}</span><span><i class="dot-t"></i>时间进度 ${pct(tp)}</span></div></div>
+      <div class="annual-metrics">
+        <div class="am"><span>年度总目标</span><b>${fmt(ANNUAL_TOTAL)} 万</b></div>
+        <div class="am"><span>1–${s.as_of_month} 已累计</span><b>${fmt(yt)} 万</b></div>
+        <div class="am"><span>剩余需完成</span><b class="warn">${fmt(remain)} 万</b></div>
+        <div class="am"><span>剩 ${left} 个月 · 月均需</span><b>${fmt(need)} 万</b></div>
+        <div class="am-prog"><div class="am-prog-lb"><span>达成进度 vs 时间进度（琥珀竖线）</span><span>${pct(comp)} / ${pct(tp)}</span></div><div class="am-track"><i style="width:${Math.min(comp,100)}%"></i><em style="left:${tp}%"></em></div></div>
+      </div>
     </div>
     <div class="note">整体年度目标 <b>${fmt(ANNUAL_TOTAL)} 万元（约 3.48 亿）</b>，截至 ${s.as_of_month} 累计实销 <b>${fmt(yt)} 万元</b>，完成 <b>${pct(comp)}</b>；剩余 <b>${fmt(remain)} 万元</b> 需在 ${left} 个月（${s.as_of_idx+1}–12 月）补齐，月均需 <b>${fmt(need)} 万元</b>。</div>
   </div>`;
 }
-// 城市排名（同城对比店 POS 数据，来自 city_rank.json，与月度快照相互独立）
-function cityRankPanel(cityKey, cityName){
+function cityRankPanel(cityKey,cityName){
   const c=CITY_RANK[cityKey];
   if(!c) return '<div class="card"><div class="empty">暂无「'+cityName+'」对比店数据</div></div>';
   const cf=v=>v==null?'—':Math.round(v).toLocaleString('en-US');
-  const chg=(cur,prev)=>{
-    if(typeof cur==='number'&&typeof prev==='number'){const d=prev-cur;return d===0?'持平':(d>0?'↑'+d:'↓'+(-d));}
-    return '—';
-  };
+  const chg=(cur,prev)=>{if(typeof cur==='number'&&typeof prev==='number'){const d=prev-cur;return d===0?'<span class="delta neu">持平</span>':(d>0?`<span class="rk up">↑${d}</span>`:`<span class="rk down">↓${-d}</span>`);}return '—';};
   const stores=c.stores||[];
   const head='<th>品牌</th><th>本期排名</th><th>同期排名</th>'+stores.map(s=>'<th>'+String(s).replace('POS','')+'</th>').join('')+'<th>排名变化</th>';
-  const body=(c.rows||[]).map(x=>{
-    const isTot=(x.brand==='合计'||x.brand==='销售合计');
-    return '<tr class="'+(isTot?'tot':'')+'"><td class="st">'+x.brand+'</td><td>'+(x.cur==null?'—':x.cur)+'</td><td>'+(x.prev==null?'—':x.prev)+'</td>'
-      +stores.map(s=>'<td>'+cf(x.pos?x.pos[s]:null)+'</td>').join('')
-      +'<td>'+chg(x.cur,x.prev)+'</td></tr>';
-  }).join('');
-  return '<div class="card"><h3>'+cityName+'城市排名 · 品牌对比 <span style="color:var(--mut);font-weight:400;font-size:12px">（POS 销售额，单位：万元 ｜ '+(c.range||'2026 年 1-6 月半年度')+'）</span></h3>'
+  const body=(c.rows||[]).map(x=>{const isTot=(x.brand==='合计'||x.brand==='销售合计');
+    const rk=x.cur==null?'—':`<span class="rk ${x.cur<=3?'top':''}">${x.cur}</span>`;
+    return '<tr class="'+(isTot?'tot':'')+'"><td class="st">'+x.brand+'</td><td>'+rk+'</td><td>'+(x.prev==null?'—':x.prev)+'</td>'
+      +stores.map(s=>'<td>'+cf(x.pos?x.pos[s]:null)+'</td>').join('')+'<td>'+chg(x.cur,x.prev)+'</td></tr>';}).join('');
+  return '<div class="card"><div class="card-hd"><h3>'+cityName+'城市排名 · 品牌对比</h3><span class="chip">POS 销售额（万元）｜ '+(c.range||'2026 年 1-6 月半年度')+'</span></div>'
     +'<div class="tblwrap"><table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'
-    +'<div class="note">数据范围：高化对比店数据（'+(c.range||'2026 年 1-6 月（半年度）')+'）。本期/同期 = 品牌在该城市各商场的销售排名（数字越小越靠前）；排名变化 = 同期 − 本期（↑ 上升 ↓ 下降）；「*」表示无同期可比或该商场未经营。'+(c.note||'')+'</div></div>';
+    +'<div class="note">数据范围：高化对比店数据（'+(c.range||'2026 年 1-6 月（半年度）')+'）。本期/同期 = 品牌在该城市各商场的销售排名（数字越小越靠前，前 3 名高亮）；排名变化 = 同期 − 本期（<span class="rk up">↑ 上升</span> <span class="rk down">↓ 下降</span>）；「*」表示无同期可比或该商场未经营。'+(c.note||'')+'</div></div>';
+}
+// 门店/集团通用卡片
+function entityCard(n,d,extra){
+  const c=compCol(d.comp),yt=extra&&extra.yt,at=extra&&extra.at;
+  const acomp=at?yt/at*100:0;
+  return `<div class="scard"><div class="sc-hd"><span class="sc-name">${n}</span>${deltaBadge(d.growth)}</div>
+    <div class="sc-body">${ring(d.comp,{size:86,sub:'完成率',color:c})}<div>
+      <div class="sc-big">${fmt(d.actual)}<small> 万</small></div>
+      <div class="sc-sub">目标 ${fmt(d.target)}</div>
+      <div class="sc-sub">达成 <b style="color:${c}">${pct(d.comp)}</b></div></div></div>
+    ${at?`<div class="sc-ft"><span>年度 ${pct(acomp)}</span><div class="sc-mini"><i style="width:${Math.min(acomp,100)}%"></i></div><span>${fmt(yt)}/${fmt(at)}</span></div>`:''}
+  </div>`;
 }
 function renderPanel(s){
   const p=$('#panel');
   if(DIM==='overall'){
-    const lf=aggOf(s.lfl);
+    const lf=aggOf(s.lfl),ov=aggOf(s.overall);
     p.innerHTML=`${annualCard(s)}
-      <div class="card"><h3>整体月度实销趋势（1–${s.as_of_month}）· 实销 vs 目标 <span style="color:var(--mut);font-weight:400;font-size:12px">（纵轴单位：万元）</span></h3>${lineChart(s)}
-      <div class="legend"><b style="color:#2f6fed">■</b> 实销　<b style="color:#e0852b">┄</b> 目标　单位：万元　<b style="color:#e23b3b">○</b> ${PERIOD==='sel'?'所选月':'选中月'}</div></div>
-      <div class="card"><h3>同店口径（剔除东莞新店）</h3>
-      <div class="note">${perLab()}：实销 ${fmt(lf.actual)} 万元 ｜ 完成率 ${pct(lf.comp)} ｜ 同比 ${gv(lf.growth)}<br>
-      累计（1–${s.as_of_month}）：实销 ${fmt(s.lfl.ytd.actual)} 万元 ｜ 完成率 ${pct(s.lfl.ytd.comp)} ｜ 同比 ${gv(s.lfl.ytd.growth)}</div></div>`;
+      <div class="card"><div class="card-hd"><h3>整体月度实销趋势（1–${s.as_of_month}）</h3><span class="chip">实销 vs 目标 · 万元</span></div>${lineChart(s)}
+      <div class="legend"><b style="color:${C.accent}">━</b> 实销　<b style="color:${C.amb}">┄</b> 目标　<b style="color:${C.red}">○</b> ${PERIOD==='sel'?'所选月':'选中月'}</div></div>
+      <div class="card"><div class="card-hd"><h3>同店口径（LFL，剔除东莞新店）</h3><span class="chip">${perLab()}</span></div>
+      <div class="lfl-grid">
+        <div class="lfl-item">${ring(ov.comp,{size:88,sub:'完成率'})}<div><div class="lfl-t">全店 · ${perLab()}</div><div class="lfl-b">${fmt(ov.actual)} 万</div><div class="lfl-s">同比 ${deltaBadge(ov.growth)}</div></div></div>
+        <div class="lfl-vs">VS</div>
+        <div class="lfl-item">${ring(lf.comp,{size:88,sub:'完成率'})}<div><div class="lfl-t">同店 LFL · ${perLab()}</div><div class="lfl-b">${fmt(lf.actual)} 万</div><div class="lfl-s">同比 ${deltaBadge(lf.growth)}</div></div></div>
+      </div>
+      <div class="note">累计（1–${s.as_of_month}）：全店 <b>${fmt(s.overall.ytd.actual)} 万元</b> / ${pct(s.overall.ytd.comp)} / 同比 ${gv(s.overall.ytd.growth)}　｜　同店 <b>${fmt(s.lfl.ytd.actual)} 万元</b> / ${pct(s.lfl.ytd.comp)} / 同比 ${gv(s.lfl.ytd.growth)}</div></div>`;
   } else if(DIM==='store'){
-    const arr=Object.entries(s.stores).map(([code,x])=>({code,n:x.name,d:aggOf(x),at:ANNUAL[code]||0})).sort((a,b)=>b.d.actual-a.d.actual);
-    const tb=`<table><thead><tr><th>门店</th><th>实销（${perLab()}）</th><th>目标</th><th>完成率</th><th>同比</th><th>年度目标</th><th>年度完成率</th><th>剩余需完成</th></tr></thead><tbody>
-      ${arr.map(x=>{const at=x.at;const ac=x.d.actual;const acomp=at?ac/at*100:0;const arem=at-ac;return `<tr><td class="st">${x.n}</td><td>${fmt(ac)}</td><td>${fmt(x.d.target)}</td><td class="${x.d.comp>=100?'good':'warn'}">${pct(x.d.comp)}</td><td class="${gcls(x.d.growth)}">${gv(x.d.growth)}</td><td>${at?fmt(at):'—'}</td><td class="${acomp>=100?'good':'warn'}">${pct(acomp)}</td><td class="${arem>0?'warn':'good'}">${arem>0?'+':''}${fmt(arem)}</td></tr>`}).join('')}</tbody></table>`;
-    const bars=hbar(arr.map(x=>({label:x.n,value:x.d.actual,target:x.d.target,sub:`${fmt(x.d.actual)} 万元 · 完成 ${pct(x.d.comp)} · 同比 ${gv(x.d.growth)}`})));
-    p.innerHTML=`<div class="card"><h3>五店对比 <span style="color:var(--mut);font-weight:400;font-size:12px">（单位：万元）</span></h3>${tb}<div style="margin-top:12px">${bars}</div></div>`;
+    const arr=Object.entries(s.stores).map(([code,x])=>({code,n:x.name,d:aggOf(x),at:ANNUAL[code]||0,yt:x.ytd.actual})).sort((a,b)=>b.d.actual-a.d.actual);
+    const pie=pieDonut(arr.map(x=>({label:x.n,value:x.d.actual})),{clab:'五店合计',center:arr.reduce((s,x)=>s+x.d.actual,0)});
+    const cards=arr.map(x=>entityCard(x.n,x.d,{yt:x.yt,at:x.at})).join('');
+    const tb=`<div class="tblwrap"><table><thead><tr><th>门店</th><th>实销（${perLab()}）</th><th>目标</th><th>完成率</th><th>同比</th><th>年度目标</th><th>年度完成率</th><th>剩余需完成</th></tr></thead><tbody>
+      ${arr.map(x=>{const at=x.at,ac=x.d.actual,acomp=at?ac/at*100:0,arem=at-ac;return `<tr><td class="st">${x.n}</td><td>${fmt(ac)}</td><td>${fmt(x.d.target)}</td><td class="${x.d.comp>=100?'good':'warn'}">${pct(x.d.comp)}</td><td>${gcls(x.d.growth)==='up'?'<span class="delta up">▲':'<span class="delta down">▼'} ${x.d.growth==null?'—':Math.abs(x.d.growth).toFixed(1)+'%'}</span></td><td>${at?fmt(at):'—'}</td><td class="${acomp>=100?'good':'warn'}">${pct(acomp)}</td><td class="${arem>0?'warn':'good'}">${arem>0?'+':''}${fmt(arem)}</td></tr>`}).join('')}</tbody></table></div>`;
+    const bars=hbar(arr.map(x=>({label:x.n,value:x.d.actual,target:x.d.target,sub:`${fmt(x.d.actual)} 万 · ${pct(x.d.comp)} ${gv(x.d.growth)}`})));
+    p.innerHTML=`<div class="card"><div class="card-hd"><h3>五店实销占比（${perLab()}）</h3><span class="chip">单位：万元</span></div>${pie}</div>
+      <div class="card"><div class="card-hd"><h3>五店目标达成</h3><span class="chip">环形为当期完成率 · 红涨绿跌</span></div><div class="card-grid">${cards}</div></div>
+      <div class="card"><div class="card-hd"><h3>五店横向对比</h3><span class="chip">琥珀竖线 = 目标</span></div>${bars}<div style="margin-top:16px">${tb}</div></div>`;
   } else if(DIM==='group'){
     const arr=Object.entries(s.groups).map(([n,d])=>({n,d:aggOf(d)})).sort((a,b)=>b.d.actual-a.d.actual);
-    const tb=`<table><thead><tr><th>集团</th><th>实销（${perLab()}）</th><th>目标</th><th>完成率</th><th>同比</th></tr></thead><tbody>
-      ${arr.map(x=>`<tr><td class="st">${x.n}</td><td>${fmt(x.d.actual)}</td><td>${fmt(x.d.target)}</td><td class="${x.d.comp>=100?'good':'warn'}">${pct(x.d.comp)}</td><td class="${gcls(x.d.growth)}">${gv(x.d.growth)}</td></tr>`).join('')}</tbody></table>`;
-    const bars=hbar(arr.map(x=>({label:x.n,value:x.d.actual,target:x.d.target,sub:`${fmt(x.d.actual)} 万元 · 完成 ${pct(x.d.comp)} · 同比 ${gv(x.d.growth)}`})));
-    p.innerHTML=`<div class="card"><h3>集团对比（${perLab()}）<span style="color:var(--mut);font-weight:400;font-size:12px">（单位：万元）</span></h3>${tb}<div style="margin-top:12px">${bars}</div></div>`;
+    const pie=pieDonut(arr.map(x=>({label:x.n,value:x.d.actual})),{clab:'集团合计',center:arr.reduce((s,x)=>s+x.d.actual,0)});
+    const cards=arr.map(x=>entityCard(x.n,x.d)).join('');
+    const tb=`<div class="tblwrap"><table><thead><tr><th>集团</th><th>实销（${perLab()}）</th><th>目标</th><th>完成率</th><th>同比</th></tr></thead><tbody>
+      ${arr.map(x=>`<tr><td class="st">${x.n}</td><td>${fmt(x.d.actual)}</td><td>${fmt(x.d.target)}</td><td class="${x.d.comp>=100?'good':'warn'}">${pct(x.d.comp)}</td><td class="${gcls(x.d.growth)}">${gv(x.d.growth)}</td></tr>`).join('')}</tbody></table></div>`;
+    p.innerHTML=`<div class="card"><div class="card-hd"><h3>各集团实销占比（${perLab()}）</h3><span class="chip">单位：万元</span></div>${pie}</div>
+      <div class="card"><div class="card-hd"><h3>各集团目标达成</h3><span class="chip">环形为当期完成率</span></div><div class="card-grid">${cards}</div></div>
+      <div class="card"><div class="card-hd"><h3>集团明细</h3><span class="chip">${perLab()}</span></div>${tb}</div>`;
   } else if(DIM==='brand'){
     const groups=['全部',...Array.from(new Set(Object.values(s.brands).map(b=>b.group)))];
     const gsel=`<select id="gfilter">${groups.map(g=>`<option ${g===BFILTER?'selected':''}>${g}</option>`).join('')}</select>`;
@@ -345,9 +503,11 @@ function renderPanel(s){
     if(BFILTER!=='全部') arr=arr.filter(x=>x.group===BFILTER);
     arr.sort((a,b)=> BSORT==='growth' ? (b.d.growth??-1e9)-(a.d.growth??-1e9) : BSORT==='comp' ? b.d.comp-a.d.comp : b.d.actual-a.d.actual);
     const mx=Math.max(...arr.map(x=>x.d.actual),1);
-    const tb=`<table><thead><tr><th>品牌</th><th>集团</th><th>实销</th><th>目标</th><th>完成率</th><th>同比</th><th>月单产</th><th></th></tr></thead><tbody>
-      ${arr.map(x=>`<tr><td class="st">${x.n}</td><td>${x.group}</td><td>${fmt(x.d.actual)}</td><td>${fmt(x.d.target)}</td><td class="${x.d.comp>=100?'good':'warn'}">${pct(x.d.comp)}</td><td class="${gcls(x.d.growth)}">${gv(x.d.growth)}</td><td><b>${fmt(x.d.actual/periodMonths())}</b></td><td style="width:120px"><div class="mini" style="width:${(x.d.actual/mx*100).toFixed(1)}%"></div></td></tr>`).join('')}</tbody></table>`;
-    p.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>品牌明细（${perLab()}）<span style="color:var(--mut);font-weight:400;font-size:12px">（单位：万元）</span></h3><div>集团 ${gsel} 排序 ${ssel}</div></div>${tb}<div class="note">月单产 = 该品牌实销 ÷ ${periodMonths()} 个月（当前口径：${perLab()}），单位：万元/月。</div></div>`;
+    const bars=hbar(arr.slice(0,12).map(x=>({label:x.n,value:x.d.actual,target:x.d.target,sub:`${fmt(x.d.actual)} 万 · 完成 ${pct(x.d.comp)} · 同比 ${gv(x.d.growth)}`})));
+    const tb=`<div class="tblwrap"><table><thead><tr><th>品牌</th><th>集团</th><th>实销</th><th>目标</th><th>完成率</th><th>同比</th><th>月单产</th><th>占比</th></tr></thead><tbody>
+      ${arr.map(x=>`<tr><td class="st">${x.n}</td><td>${x.group}</td><td>${fmt(x.d.actual)}</td><td>${fmt(x.d.target)}</td><td class="${x.d.comp>=100?'good':'warn'}">${pct(x.d.comp)}</td><td class="${gcls(x.d.growth)}">${gv(x.d.growth)}</td><td><b>${fmt(x.d.actual/periodMonths())}</b></td><td style="width:130px"><div class="mini" style="width:${(x.d.actual/mx*100).toFixed(1)}%"></div></td></tr>`).join('')}</tbody></table></div>`;
+    p.innerHTML=`<div class="card"><div class="card-hd"><h3>品牌实销 TOP 12（${perLab()}）</h3><div style="display:flex;gap:8px;align-items:center">集团 ${gsel} 排序 ${ssel}</div></div>${bars}</div>
+      <div class="card"><div class="card-hd"><h3>品牌明细（${perLab()}）</h3><span class="chip">单位：万元</span></div>${tb}<div class="note">月单产 = 该品牌实销 ÷ ${periodMonths()} 个月（当前口径：${perLab()}），单位：万元/月。条形按实销占比绘制，集团筛选与排序同时作用于上图与明细表。</div></div>`;
     $('#gfilter').onchange=e=>{BFILTER=e.target.value;renderPanel(s);};
     $('#bsort').onchange=e=>{BSORT=e.target.value;renderPanel(s);};
   } else if(DIM==='storebrand'){
@@ -355,13 +515,14 @@ function renderPanel(s){
     const sb=s.stores[STORE_SEL].brands;
     let arr=Object.entries(sb).map(([n,b])=>({n,group:b.group,d:aggOf(b)})).sort((a,b)=>b.d.actual-a.d.actual);
     const mx=Math.max(...arr.map(x=>x.d.actual),1);
-    const tb=`<table><thead><tr><th>品牌</th><th>集团</th><th>实销</th><th>目标</th><th>完成率</th><th>同比</th><th>月单产</th><th></th></tr></thead><tbody>
-      ${arr.map(x=>`<tr><td class="st">${x.n}</td><td>${x.group}</td><td>${fmt(x.d.actual)}</td><td>${fmt(x.d.target)}</td><td class="${x.d.comp>=100?'good':'warn'}">${pct(x.d.comp)}</td><td class="${gcls(x.d.growth)}">${gv(x.d.growth)}</td><td><b>${fmt(x.d.actual/periodMonths())}</b></td><td style="width:120px"><div class="mini" style="width:${(x.d.actual/mx*100).toFixed(1)}%"></div></td></tr>`).join('')}</tbody></table>`;
-    const bars=hbar(arr.map(x=>({label:x.n,value:x.d.actual,target:x.d.target,sub:`${fmt(x.d.actual)} 万元 · 完成 ${pct(x.d.comp)} · 同比 ${gv(x.d.growth)}`})));
-    const at=ANNUAL[STORE_SEL]||0;const yt=s.stores[STORE_SEL].ytd.actual;const acomp=at?yt/at*100:0;const arem=at-yt;
-    p.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>${s.stores[STORE_SEL].name} · 全品牌目标完成 <span style="color:var(--mut);font-weight:400;font-size:12px">（${perLab()} ｜ 单位：万元）</span></h3><select id="storeSel">${opts}</select></div>
-      <div class="note">${s.stores[STORE_SEL].name} 年度目标 <b>${at?fmt(at)+' 万元':'—'}</b> ｜ 1–${s.as_of_month} 累计 <b>${fmt(yt)} 万元</b> ｜ 年度完成率 <b>${pct(acomp)}</b> ｜ 剩余需完成 <b>${arem>0?'+':''}${fmt(arem)} 万元</b>　｜　月单产 = 该店各品牌实销 ÷ ${periodMonths()} 个月（万元/月）</div>
-      ${tb}<div style="margin-top:12px">${bars}</div></div>`;
+    const at=ANNUAL[STORE_SEL]||0,yt=s.stores[STORE_SEL].ytd.actual,acomp=at?yt/at*100:0,arem=at-yt;
+    const head=`<div class="kpi-dash" style="margin-bottom:16px">${ring(acomp,{size:88,sub:'年度达成'})}<div class="kd-info"><div class="kd-t">${s.stores[STORE_SEL].name} · 年度目标</div><div class="kd-big">${fmt(yt)}<small>/ ${at?fmt(at)+' 万':'—'}</small></div><div class="kd-sub">年度完成率 <b style="color:${compCol(acomp)}">${pct(acomp)}</b> ${deltaBadge(s.stores[STORE_SEL].ytd.growth)} ｜ 剩余需完成 <b>${arem>0?'+':''}${fmt(arem)} 万</b></div></div></div>`;
+    const bars=hbar(arr.map(x=>({label:x.n,value:x.d.actual,target:x.d.target,sub:`${fmt(x.d.actual)} 万 · 完成 ${pct(x.d.comp)} · 同比 ${gv(x.d.growth)}`})));
+    const tb=`<div class="tblwrap"><table><thead><tr><th>品牌</th><th>集团</th><th>实销</th><th>目标</th><th>完成率</th><th>同比</th><th>月单产</th><th>占比</th></tr></thead><tbody>
+      ${arr.map(x=>`<tr><td class="st">${x.n}</td><td>${x.group}</td><td>${fmt(x.d.actual)}</td><td>${fmt(x.d.target)}</td><td class="${x.d.comp>=100?'good':'warn'}">${pct(x.d.comp)}</td><td class="${gcls(x.d.growth)}">${gv(x.d.growth)}</td><td><b>${fmt(x.d.actual/periodMonths())}</b></td><td style="width:130px"><div class="mini" style="width:${(x.d.actual/mx*100).toFixed(1)}%"></div></td></tr>`).join('')}</tbody></table></div>`;
+    p.innerHTML=`<div class="card"><div class="card-hd"><h3>${s.stores[STORE_SEL].name} · 全品牌目标完成</h3><select id="storeSel">${opts}</select></div>${head}
+      <div class="note">当期口径：${perLab()} ｜ 条形琥珀竖线 = 目标 ｜ 月单产 = 各品牌实销 ÷ ${periodMonths()} 个月（万元/月）</div>
+      <div style="margin-top:14px">${bars}</div><div style="margin-top:16px">${tb}</div></div>`;
     $('#storeSel').onchange=e=>{STORE_SEL=e.target.value;renderPanel(s);};
   } else if(DIM==='city_nc'){
     p.innerHTML=cityRankPanel('南昌','南昌（含赣州）');
@@ -369,6 +530,7 @@ function renderPanel(s){
     p.innerHTML=cityRankPanel('深圳','深圳');
   }
 }
+
 // 事件
 $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{DIM=b.dataset.dim;document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderPanel(HISTORY[IDX]);});
 $('#periodToggle').querySelectorAll('button').forEach(b=>b.onclick=()=>{
